@@ -7,5 +7,6 @@ from .filters import (
     DropdownFilter,
     ChoicesDropdownFilter,
     RelatedDropdownFilter,
+    SimpleDropdownFilter,
     BooleanAnnotationFilter,
 )
