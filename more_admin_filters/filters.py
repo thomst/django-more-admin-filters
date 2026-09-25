@@ -12,6 +12,7 @@ from django.contrib.admin.filters import AllValuesFieldListFilter
 from django.contrib.admin.filters import ChoicesFieldListFilter
 from django.contrib.admin.filters import RelatedFieldListFilter
 from django.contrib.admin.filters import RelatedOnlyFieldListFilter
+from django.contrib.admin.filters import SimpleListFilter
 
 
 def flatten_used_parameters(used_parameters: dict, keep_list: bool = True):
@@ -23,7 +24,7 @@ def flatten_used_parameters(used_parameters: dict, keep_list: bool = True):
         elif len(v) == 1 and (isinstance(v[0], list) or not keep_list):
             used_parameters[k] = v[0]
         elif k.endswith("__isnull") and len(v) == 1 and isinstance(v, list) and isinstance(v[0], bool):
-                used_parameters[k] = v[0]
+            used_parameters[k] = v[0]
 
 
 # Copied this from django5 to be backward compatible.
@@ -57,6 +58,13 @@ class RelatedDropdownFilter(RelatedFieldListFilter):
 class RelatedOnlyDropdownFilter(RelatedOnlyFieldListFilter):
     """
     Dropdown filter for relation fields using limit_choices_to.
+    """
+    template = 'more_admin_filters/dropdownfilter.html'
+
+
+class SimpleDropdownFilter(SimpleListFilter):
+    """
+    Dropdown filter for custom filters.
     """
     template = 'more_admin_filters/dropdownfilter.html'
 
