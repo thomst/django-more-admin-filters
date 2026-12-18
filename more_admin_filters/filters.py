@@ -98,9 +98,6 @@ class MultiSelectMixin(object):
             }, [])
         return query_string
 
-    def has_output(self):
-        return len(self.lookup_choices) > 1
-
     def get_facet_counts(self, pk_attname, filtered_qs):
         if not self.lookup_kwarg.endswith("__in"):
             raise NotImplementedError("Facets are only supported for default lookup_kwarg values, ending with '__in' "
@@ -137,6 +134,9 @@ class MultiSelectFilter(MultiSelectMixin, admin.AllValuesFieldListFilter):
         super(admin.AllValuesFieldListFilter, self).__init__(field, request, params, model, model_admin, field_path)
         flatten_used_parameters(self.used_parameters)
         self.used_parameters = self.prepare_used_parameters(self.used_parameters)
+
+    def has_output(self):
+        return len(self.lookup_choices) > 1
 
     def prepare_querystring_value(self, value):
         # mask all commas or these values will be used
