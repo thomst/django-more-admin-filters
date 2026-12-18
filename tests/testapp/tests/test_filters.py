@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 
 from ..management.commands.createtestdata import create_test_data
+from ..models import ModelB
 
 # Print python and django version for easier debugging.
 import sys, django
@@ -36,6 +37,12 @@ class FilterTest(TestCase):
         self.assertIn('choices-dropdown_filter_select', resp.content.decode('utf8'))
         self.assertIn('related-dropdown_filter_select', resp.content.decode('utf8'))
         self.assertIn('multiselect-related-dropdown_select', resp.content.decode('utf8'))
+
+    def test_single_related_choice_and_empty_choice(self):
+        ModelB.objects.exclude(pk=1).delete()
+        resp = self.client.get(self.url)
+        self.assertContains(resp, 'multiselect_related__isnull=True')
+        self.assertContains(resp, 'data-key="multiselect_related_dropdown__isnull"')
 
     def test_02_filtering(self):
         queries = (
